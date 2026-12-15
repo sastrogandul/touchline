@@ -3,7 +3,7 @@ const day=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'nume
 function phase(game,mode,now){if(mode==='open'||mode==='current')return mode;const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',hour:'2-digit',hourCycle:'h23'}).format(new Date(now)));return day(game.date)<=day(now)||hour>=20?'current':'open'}
 function number(value,total=false){if(typeof value!=='number'&&typeof value!=='string')return null;const text=String(value).trim().replace(/^[ou]/i,'');if(!/^[+-]?\d+(\.\d+)?$/.test(text))return null;const n=Number(text);return Number.isFinite(n)&&Math.abs(n*4-Math.round(n*4))<1e-8&&(total?n>0&&n<=20:Math.abs(n)<=15)?n:null}
 function parse(data,game,leagueId,mode='auto',now=Date.now()){
- if(!['eng.1','esp.1','ger.1'].includes(leagueId))throw Error('Liga odds tidak didukung');
+ if(!['eng.1','esp.1','ger.1','uefa.champions','uefa.europa'].includes(leagueId))throw Error('Liga odds tidak didukung');
  const c=data.header?.competitions?.[0],type=c?.status?.type;
  if(String(data.header?.id)!==String(game.id)||!c||type?.state!=='pre'||type.completed||!Number.isFinite(Date.parse(c.date))||Date.parse(c.date)<=now||Date.parse(game.date)<=now)throw Error('Laga sudah dimulai, ditunda, atau identitas jadwal tidak sesuai');
  if(type.name&&type.name!=='STATUS_SCHEDULED')throw Error('Odds hanya diambil untuk laga terjadwal');

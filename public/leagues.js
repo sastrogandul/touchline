@@ -1,5 +1,7 @@
 (function(root){
 const leagues={
+'uefa.champions':{name:'Liga Champions',country:'UEFA',version:'UCL EGT-1.0 Adaptif',seed:'seed-uefa.champions.json',europe:true},
+'uefa.europa':{name:'Liga Europa',country:'UEFA',version:'UEL EGT-1.0 Adaptif',seed:'seed-uefa.europa.json',europe:true},
 'eng.1':{name:'Premier League',country:'Inggris',rounds:38,version:'EPL EGT-0.2',seed:'seed.json'},
 'esp.1':{name:'LaLiga',country:'Spanyol',rounds:38,version:'LaLiga EGT-0.2',seed:'seed-esp.1.json'},
 'ger.1':{name:'Bundesliga',country:'Jerman',rounds:34,version:'Bundesliga EGT-0.2',seed:'seed-ger.1.json'}};
